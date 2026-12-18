@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light only">
+  <meta name="theme-color" content="#fbfbfb">
+  <meta name="robots" content="noindex,nofollow">
+  <title>ACHE LAB — 跨学科设计工作室 / Interdisciplinary Design Studio</title>
+  <meta name="description" content="ACHE LAB 跨学科设计工作室。品牌、设计、影像与研究。An interdisciplinary studio working across brand identity, design, moving image and research.">
+  <link rel="icon" href="mark.svg?v=20.40" type="image/svg+xml">
+  <link rel="preload" href="fonts/ACHELABDisplay2-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ACHELABDisplay2-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ACHELABDisplay2-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="portfolio.css?v=20.63">
+  <link rel="stylesheet" href="home.css?v=20.64">
+  <link rel="stylesheet" href="work.css?v=20.63">
+  <script>
+    const root = document.documentElement;
+    if (location.hash && location.hash !== '#intro') root.classList.add('deep');
+    else if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
+      root.classList.add('enter');
+      setTimeout(() => root.classList.remove('enter'), 3000);
+    }
+  </script>
+</head>
+<body>
+  <header class="masthead" hidden>
+    <a class="signature" href="#home" aria-label="ACHE 首页 / Home">
+      <img src="media/ache.svg" alt="ACHE">
+    </a>
+    <div class="work-control" hidden></div>
+    <nav aria-label="主导航 / Navigation">
+      <a href="#home" aria-current="page">首页<span lang="en">Home</span></a>
+      <a href="#work">作品<span lang="en">Work</span></a>
+      <a href="#team">团队<span lang="en">Team</span></a>
+      <a href="#shop">商品<span lang="en">Shop</span></a>
+    </nav>
+  </header>
+  <noscript>
+    <style>.landing{display:none!important}.no-js{padding:12vh var(--edge)}</style>
+    <p class="no-js">请启用 JavaScript 播放动画和浏览作品。<br><span lang="en">Enable JavaScript to play the film and explore the work.</span></p>
+  </noscript>
+  <main>
+    <section class="landing" aria-label="ACHE LAB 开场 / Intro">
+      <div class="screen">
+        <div class="print">
+          <picture class="still">
+            <source media="(max-aspect-ratio: 1/1)" srcset="media/portrait-still.webp">
+            <img src="media/wide-still.webp" alt="ACHE" fetchpriority="auto">
+          </picture>
+          <video muted playsinline disablepictureinpicture preload="none" aria-hidden="true"></video>
+          <div class="invitation">
+            <h1 class="motto">因痛而感知，因感知而创造。<span lang="en">Perceiving through pain, creating through perception.</span></h1>
+            <a class="enter-site" href="#home"><span>进入<span lang="en">Enter</span></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="page" hidden>
+      <div id="content" tabindex="-1"></div>
+      <footer>
+        <a href="#home" class="footname" aria-label="ACHE LAB 首页 / Home"><img src="media/ache-lab.svg" alt="ACHE LAB"></a>
+        <button type="button" id="up">返回顶部<span lang="en">Back to top</span></button>
+      </footer>
+    </div>
+  </main>
+  <dialog aria-labelledby="zoom-name">
+    <div class="zoom-head">
+      <span id="zoom-name" aria-live="polite" aria-atomic="true"></span>
+      <div id="image-nav" hidden>
+        <button id="image-prev" aria-label="上一张 / Previous image" aria-keyshortcuts="ArrowLeft">←</button>
+        <span id="image-count"></span>
+        <button id="image-next" aria-label="下一张 / Next image" aria-keyshortcuts="ArrowRight">→</button>
+      </div>
+      <button id="fit-width" hidden>适宽<span lang="en">Fit width</span></button>
+      <button id="scale">放大<span lang="en">Zoom in</span></button>
+      <button id="dismiss" aria-keyshortcuts="Escape">关闭<span lang="en">Close</span></button>
+    </div>
+    <div class="zoom-frame" tabindex="0" role="region" aria-labelledby="zoom-name"><img id="large" alt=""></div>
+  </dialog>
+  <script src="film.js?v=20.40"></script>
+  <script src="collection.js?v=20.45"></script>
+  <script src="ball.js?v=20.65"></script>
+  <script src="screening.js?v=20.45"></script>
+  <script src="portfolio.js?v=20.64"></script>
+</body>
+</html>
