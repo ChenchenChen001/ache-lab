@@ -104,7 +104,7 @@
 .cover-title span,.cover-title small {
   display:block;margin-top:var(--pair-gap);color:inherit;line-height:inherit;
 }
-.cover-title small {color:#e9ebee;font-size:clamp(14px,1.07vw,22px);line-height:var(--label-line);font-weight:400;--latin-weight:400;--latin-size:var(--latin-body)}
+.cover-title small {color:#e9ebee;font-size:clamp(14px,1.07vw,22px);line-height:var(--label-line);font-weight:400;--latin-size:var(--latin-body)}
 .work-cover small span {display:inline;margin-left:var(--inline-gap)}
 .work-cover:focus-visible .cover-title {opacity:1}
 @media (hover:hover) {
@@ -269,7 +269,7 @@ html:has(.masthead .in-project) {--paper:#fff}
 .zoom-head button {min-height:44px}
 .zoom-head button span {margin-left:var(--button-inline)}
 #image-nav:not([hidden]) {display:flex;align-items:center}
-#image-nav button {font:22px/1 system-ui,sans-serif;padding:0;min-width:44px;text-align:center}
+#image-nav button {font-size:22px;line-height:1;padding:0;min-width:44px;text-align:center}
 #image-count {white-space:nowrap;font-variant-numeric:tabular-nums;min-width:4.2em;text-align:center}
 .zoom-frame {overscroll-behavior:contain}
 .zoom-frame.reading:not(.full) {display:block}

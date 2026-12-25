@@ -1,29 +1,26 @@
-/* ACHE LAB Display 2.130. Chinese and punctuation use the companion fonts. */
+/* ACHE LAB 107. Each cut includes the site’s Han, Latin, digits and punctuation. */
 @font-face {
-  font-family:"ACHE LAB Display 2";
-  src:url("fonts/ACHELABDisplay2-Regular.woff2") format("woff2");
+  font-family:"ACHE LAB 107";
+  src:url("fonts/ACHELab107-Regular.woff2") format("woff2");
   font-weight:400;
   font-style:normal;
   font-display:swap;
-  unicode-range:U+0020,U+0030-0039,U+0041-005A,U+0061-007A,U+00A0;
 }
 @font-face {
-  font-family:"ACHE LAB Display 2";
-  src:url("fonts/ACHELABDisplay2-Bold.woff2") format("woff2");
+  font-family:"ACHE LAB 107";
+  src:url("fonts/ACHELab107-Bold.woff2") format("woff2");
   font-weight:700;
   font-style:normal;
   font-display:swap;
-  unicode-range:U+0020,U+0030-0039,U+0041-005A,U+0061-007A,U+00A0;
 }
 @font-face {
-  font-family:"ACHE LAB Display 2";
-  src:url("fonts/ACHELABDisplay2-ExtraBold.woff2") format("woff2");
+  font-family:"ACHE LAB 107";
+  src:url("fonts/ACHELab107-ExtraBold.woff2") format("woff2");
   font-weight:800;
   font-style:normal;
   font-display:swap;
-  unicode-range:U+0020,U+0030-0039,U+0041-005A,U+0061-007A,U+00A0;
 }
-:root{color-scheme:light;--body-size:16px;--paper:#fcfcfa;--line:#c8cac6;--r:#e34a39;--b:#8fd2e9;--edge:clamp(24px,3.85vw,82px);--g:clamp(20px,2.15vw,50px);--ease:cubic-bezier(.2,.76,.22,1);font-kerning:normal;font-family:"ACHE LAB Display 2","Helvetica Neue",Helvetica,Arial,"MiSans","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+:root{color-scheme:light;--body-size:16px;--paper:#fcfcfa;--line:#c8cac6;--r:#e34a39;--b:#8fd2e9;--edge:clamp(24px,3.85vw,82px);--g:clamp(20px,2.15vw,50px);--ease:cubic-bezier(.2,.76,.22,1);font-kerning:normal;font-synthesis:none;font-family:"ACHE LAB 107","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
 *{box-sizing:border-box}html{overflow-y:scroll}body,p,h1,h2,h3,figure{margin:0}body{line-height:1.4}a,button{color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button{background:none;border:0;text-align:left;padding:0}a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 4px var(--b)}main:focus,article:focus{outline:0}img,svg{display:block}img{width:100%;max-width:100%;height:auto}::selection{background:var(--b);color:var(--ink)}
 /* Pair translations by role. Small type gets darker as the ink
    density of the background increases. */
@@ -34,7 +31,7 @@
   --quiet:#595b60;
 }
 body:has(.philosophy) {--quiet:#505256}
-body:has(.reader) {--quiet:#606267}
+body:has(.reader) {--quiet:#54575c}
 
 :where(.studio-description,.methods h3,.person-name,.reader-heading h2,
        .project-note h2,.adjacent-name,.tour-info h2) {color:var(--subhead)}
@@ -52,13 +49,12 @@ nav a[aria-current],.route-tabs [aria-pressed=true],
   nav a:hover,.route-tabs button:hover {color:var(--ink)}
 }
 
-/* ACHE capitals measure .72em and the x-height is .51em. Size each
-   translation once, at the language boundary, relative to its Chinese role. */
+/* V107 shares a baseline across scripts. Only the Latin size varies by role. */
 :root {
-  --latin-body:1.125em;
-  --latin-label:1.15em;
-  --latin-title:1.18em;
-  --latin-caps:1.24em;
+  --latin-body:1.055em;
+  --latin-label:1.045em;
+  --latin-title:1.065em;
+  --latin-caps:1.09em;
 
   /* Resolve each line height on the Chinese parent. Its larger translation
      inherits a length so the two scripts keep the same baseline interval. */
@@ -77,9 +73,9 @@ nav a[aria-current],.route-tabs [aria-pressed=true],
   --section-gap:clamp(2.5rem,3.65vw,4.5rem);
 
   /* ACHE cap centres sit slightly above Han centres at the paired sizes. */
-  --title-drop:.04em;
-  --label-drop:.025em;
-  --caps-drop:.06em;
+  --title-drop:.02em;
+  --label-drop:.015em;
+  --caps-drop:.03em;
 
   /* Flex gaps use the Chinese size. Inline margins use the larger Latin size. */
   --title-gap:.4em;
@@ -87,7 +83,7 @@ nav a[aria-current],.route-tabs [aria-pressed=true],
   --inline-gap:.4em;
   --button-gap:.4em;
   --button-inline:.35em;
-  --caps-track:.032em;
+  --caps-track:.02em;
 }
 @media (max-width:760px) {
   :root {
@@ -99,27 +95,27 @@ nav a[aria-current],.route-tabs [aria-pressed=true],
     --section-gap:2.25rem;
   }
 }
-body {font-weight:400;--latin-weight:400;--latin-size:var(--latin-body)}
-h1,h2 {font-weight:600;--latin-weight:800;--latin-size:var(--latin-title)}
-h3,.studio-description,.person-name,.maker,.work-options a,.cover-title,
+body {font-weight:400;--latin-size:var(--latin-body)}
+h1,h2 {font-weight:800;--latin-size:var(--latin-title)}
+.principle h1,.framework h2,h3,.studio-description,.person-name,.maker,.work-options a,.cover-title,
 .reader-heading h2,.project-note h2,.adjacent-name,.tour-info h2,
 nav a,.enter-site,.textlink,footer button,.back-to-grid,.ctrl,.adjacent-label,
 .cut-label,.film-artwork,.zoom-head button,.route-tabs button,#play-tour,.tour-jump,.plan-zoom {
-  font-weight:500;--latin-weight:700;--latin-size:var(--latin-label);
+  font-weight:700;--latin-size:var(--latin-label);
 }
-[lang=en]{font-size:var(--latin-size);font-weight:var(--latin-weight);font-synthesis:none;line-height:1.25}
+[lang=en]{font-size:var(--latin-size);font-weight:inherit;line-height:1.25}
 
 /* Track each script at its own size. Body copy keeps its authored word
    spaces, including the spaces either side of Latin terms within Chinese. */
-body {--latin-track:.008em}
-p,.tour-bottom > div {letter-spacing:.018em}
+body {--latin-track:.012em}
+p,.tour-bottom > div {letter-spacing:.042em;line-break:strict}
 :is(.meaning,.reader-heading,.project-note,.tour-info,.product-info) p:lang(zh) {word-spacing:.014em}
-h1,h2,.person-name,.cover-title,.adjacent-name {letter-spacing:-.014em;--latin-track:-.006em}
-.principle h1,.reader-heading h2,.project-note h2 {letter-spacing:.012em;--latin-track:.006em}
+h1,h2,.person-name,.cover-title,.adjacent-name {letter-spacing:.018em;--latin-track:.004em}
+.principle h1,.reader-heading h2,.project-note h2 {letter-spacing:.036em;--latin-track:.01em}
 h3,.studio-description,.work-options a,.project-kind,.credits,.education,.cover-title small,
 .enter-site,.textlink,footer button,.back-to-grid,.ctrl,.adjacent-label,.cut-label,.film-artwork,
 .zoom-head,.route-tabs button,.plan-footer,#play-tour,.tour-jump {
-  letter-spacing:.024em;--latin-track:.012em;
+  letter-spacing:.034em;--latin-track:.014em;
 }
 .maker,.framework h2,nav a {letter-spacing:.045em;--latin-track:var(--caps-track)}
 [lang=en],.reader-heading > div[lang=en] :is(h2,p) {
@@ -144,19 +140,20 @@ h3,.studio-description,.work-options a,.project-kind,.credits,.education,.cover-
 :is(.education,.project-kind,.credits,.tour-bottom > div,.plan-footer,.zoom-head) {line-height:var(--label-line)}
 :is(.education,.project-kind,.credits,.tour-bottom > div,.plan-footer,.zoom-head,
     .route-tabs,.tour-info h2,.product-info h2,.prose) [lang=en] {line-height:inherit}
-/* The question sits inside an English column; Co-Cell is a standalone title. */
-.reader-heading h2:lang(en),.tour-head h1 {font-weight:var(--latin-weight)}
+/* Match the optical density of the two scripts on light backgrounds. */
+:is(.meaning p,.methods p,.prose,.reader-heading > div:not(.project-facts) p,.project-note p):lang(zh) {color:#4b4e53}
+:is(.meaning p[lang=en],.meaning p span[lang=en],.methods p [lang=en],.prose [lang=en],.reader-heading > div[lang=en] p,.project-note p[lang=en]) {color:#2c3035}
 .page{width:min(100%,2120px);margin:auto;padding:0 var(--edge)}
 header,footer,.between,.zoom-head{display:flex;align-items:center;justify-content:space-between;gap:var(--g)}header{height:clamp(77px,6.8vw,118px);border-bottom:1px solid var(--ink)}
-.signature{font-size:clamp(25px,2.12vw,43px);font-weight:750;letter-spacing:-.073em;line-height:1;white-space:nowrap}
+.signature{font-size:clamp(25px,2.12vw,43px);font-weight:800;letter-spacing:-.073em;line-height:1;white-space:nowrap}
 nav{display:flex;align-items:center;gap:clamp(24px,2.8vw,66px)}
 nav a,.textlink,footer button{position:relative;font-size:clamp(14px,1.12vw,21px);white-space:nowrap;padding:11px 0}
 .textlink span,footer button span{margin-left:var(--button-inline)}
 nav a:after,.textlink:after{content:"";height:3px;width:100%;position:absolute;bottom:1px;left:0;background:var(--r);transform:scaleX(0);transform-origin:0;transition:transform .3s var(--ease)}
 nav a[aria-current]:after{transform:scaleX(.32)}
-footer{border-top:1px solid var(--ink);margin:0 0 24px;padding-top:22px}footer>span{font-size:16px;letter-spacing:-.05em;font-weight:650}
+footer{border-top:1px solid var(--ink);margin:0 0 24px;padding-top:22px}footer>span{font-size:16px;letter-spacing:-.05em;font-weight:700}
 .strip{border-block:1px solid var(--ink);height:clamp(58px,4.7vw,88px)}
-.strip h2{font-weight:500;font-size:clamp(15px,1.2vw,22px)}.strip h2 span{margin-left:9px}.strip sup{font-size:.7em;margin-left:.3em}.textlink .arr{margin-left:1.2em}
+.strip h2{font-weight:700;font-size:clamp(15px,1.2vw,22px)}.strip h2 span{margin-left:9px}.strip sup{font-size:.7em;margin-left:.3em}.textlink .arr{margin-left:1.2em}
 .arr{display:inline-block;vertical-align:middle;width:1.1em;height:1.1em;flex:none;transition:transform .35s var(--ease)}
 .ctrl{display:inline-flex;align-items:center;justify-content:center;gap:var(--button-gap);min-height:44px;font-size:clamp(14px,1.1vw,20px);white-space:nowrap}
 .prose{font-size:var(--body-size);line-height:var(--body-line);text-wrap:pretty}
@@ -204,10 +201,10 @@ html{overflow-anchor:none}
 .tour-info h2 span{margin-top:var(--heading-pair-gap)}
 .tour-bottom>div span{margin-top:var(--meta-gap)}
 #play-tour{font-size:clamp(14px,1.15vw,23px);display:flex;align-items:center;gap:var(--button-gap);margin-left:auto;min-height:44px}
-#play-tour b{color:#b92d1c;width:1em;text-align:center;font-size:1.25em;margin-right:.2em}
+#play-tour b{font-weight:inherit;color:#b92d1c;width:1em;text-align:center;font-size:1.25em;margin-right:.2em}
 .route-tabs{position:relative;border-block:1px solid #272822;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));isolation:isolate}
 .route-tabs button{display:flex;line-height:var(--label-line);gap:clamp(10px,1.9vw,38px);align-items:baseline;font-size:clamp(18px,1.38vw,28px);padding:clamp(14px,1.28vw,24px) 4px clamp(16px,1.35vw,26px)}
-.route-tabs b{font-weight:500;font-size:.8em;letter-spacing:-.015em;color:var(--quiet);font-variant-numeric:tabular-nums}
+.route-tabs b{font-weight:700;font-size:.8em;letter-spacing:-.015em;color:var(--quiet);font-variant-numeric:tabular-nums}
 .route-tabs [lang=en]{margin-left:var(--inline-gap)}
 .route-tabs [aria-pressed=true] b{color:#b92d1c}
 .route-tabs i{position:absolute;bottom:-1px;height:4px;width:33.333333%;background:var(--r);transition:transform .51s var(--ease);pointer-events:none}
@@ -218,7 +215,7 @@ html{overflow-anchor:none}
 .area{fill:#ed4732;fill-opacity:.24;stroke:#d12c1d;stroke-width:3;stroke-linejoin:round;opacity:0;transition:opacity .28s}
 .area.selected{opacity:1}
 .spot{position:absolute;transform:translate(-50%,-50%);padding:0;width:clamp(44px,3.4vw,62px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%}
-.spot b{display:grid;place-items:center;background:var(--ink);border:2px solid white;color:white;font-size:clamp(12px,.96vw,19px);line-height:1;font-weight:500;letter-spacing:-.02em;width:73%;aspect-ratio:1;border-radius:50%;transition:transform .35s var(--ease),background .25s}
+.spot b{display:grid;place-items:center;background:var(--ink);border:2px solid white;color:white;font-size:clamp(12px,.96vw,19px);line-height:1;font-weight:700;letter-spacing:-.02em;width:73%;aspect-ratio:1;border-radius:50%;transition:transform .35s var(--ease),background .25s}
 .spot[aria-pressed=true] b{background:#cf3726;transform:scale(1.14)}
 .spot:before{content:"";position:absolute;inset:-3%;border-radius:50%;border:1.5px solid #e34a39;opacity:0;transform:scale(.77);transition:transform .55s var(--ease),opacity .25s}
 .spot[aria-pressed=true]:before{opacity:1;transform:scale(1)}

@@ -188,26 +188,15 @@ function makeBallShout(sim,host) {
   el.setAttribute('role','status');
   el.setAttribute('aria-label','痛！！ / Ouch!!');
   el.innerHTML=`<svg width="120" height="94" viewBox="0 0 120 94" aria-hidden="true">
-    <g fill="#767777"><g data-glyph="痛-01G" transform="translate(29 50) rotate(-22) scale(.036) translate(-490 -487)" fill-rule="evenodd" stroke="none">
-      <!-- ACHE-Hanzi-15.svg · u75db-01G, centred on the original ink bounds. -->
-      <path d="M 557 12 L 557 12 C 590.137 12 617 38.863 617 72 L 617 72 C 617 105.137 590.137 132 557 132 L 557 132 C 523.863 132 497 105.137 497 72 L 497 72 C 497 38.863 523.863 12 557 12 Z"/>
-      <path d="M 664 104 L 959 104 L 921.455 178 L 664 178 Z"/>
-      <path d="M 37 852 C 133 776 165 694 165 535 L 165 243 C 165 155 219 104 304 104 L 450 104 L 450 178 L 302 178 C 267 178 247 199 247 235 L 247 540 C 247 740 195 861 37 961 Z"/>
-      <path d="M 21 278 L 115 338 L 115 435 L 21 375 Z"/>
-      <path d="M 21 593 L 188 488 L 188 588 L 21 693 Z"/>
-      <path d="M 314 232 L 917 232 L 883 299 L 676 425 L 551 425 L 760 296 L 314 296 Z"/>
-      <path d="M 388 348 L 512 348 L 639 425 L 515 425 Z"/>
-      <path d="M 306 478 L 820 478 C 885 478 921 514 921 582 L 921 854 C 921 920 884 956 816 956 L 716 956 L 748 893 L 811 893 C 833 893 843 881 843 857 L 843 579 C 843 552 831 543 808 543 L 384 543 L 384 701 C 384 821 355 905 251 962 L 251 860 C 292 820 306 782 306 693 Z"/>
-      <path d="M 576 510 L 652 510 L 652 946 L 576 946 Z"/>
-      <path d="M 362 625 L 789 625 L 758.05 686 L 362 686 Z"/>
-      <path d="M 465.95 764 L 864 764 L 864 825 L 435 825 Z"/>
-    </g></g>
-    <g fill="#e34a39"><g transform="translate(58 61) rotate(11)">
-      <path d="M-5.5-44H5.5L3-9H-3Z"/><circle r="4.6"/>
-    </g></g>
-    <g fill="#0099ff"><g transform="translate(73 66) rotate(34)">
-      <path d="M-7-64H7L4-12H-4Z"/><circle r="6.2"/>
-    </g></g>
+    <g fill="#767777">
+      <text transform="translate(29 50) rotate(-22)" y="13" font-size="36" font-weight="700" text-anchor="middle" stroke="none">痛</text>
+    </g>
+    <g fill="#e34a39">
+      <text transform="translate(58 65) rotate(11)" font-size="66" font-weight="800" text-anchor="middle">！</text>
+    </g>
+    <g fill="#0099ff">
+      <text transform="translate(73 71) rotate(34)" font-size="94" font-weight="800" text-anchor="middle">！</text>
+    </g>
   </svg>`;
   host.append(el);
   const start=performance.now();

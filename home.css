@@ -71,7 +71,7 @@ body:has(.reader) {--wash:81%;--ink-opacity:.17}
   --nav-line:1.32em;--nav-gap:.12em;--marker:.54em;
   display:flex;flex-direction:column-reverse;align-items:flex-start;gap:var(--nav-gap);
   padding:0 0 6px;line-height:var(--nav-line);
-  font-size:clamp(14px,1.02vw,24px);--latin-size:var(--latin-caps);
+  font-size:clamp(16px,1.15vw,24px);--latin-size:var(--latin-caps);
 }
 .masthead nav a span {
   display:block;margin:0;line-height:inherit;
@@ -90,7 +90,7 @@ body:has(.reader) {--wash:81%;--ink-opacity:.17}
 }
 footer {margin-bottom:0;padding-block:clamp(21px,3vw,72px)}
 .footname {width:clamp(82px,6.3vw,140px);display:block}
-.open-label .more-icon {font:300 clamp(24px,2.2vw,48px)/1 Arial;transition:transform .32s var(--ease)}
+.open-label .more-icon {font-size:clamp(24px,2.2vw,48px);font-weight:400;line-height:1;transition:transform .32s var(--ease)}
 .teaser:hover .more-icon {transform:rotate(90deg)}
 .proper-name {line-height:inherit;color:inherit}
 .project-type {display:block;font-size:clamp(13px,1vw,18px);margin-top:6px;letter-spacing:0;font-weight:400}
@@ -105,12 +105,13 @@ footer {margin-bottom:0;padding-block:clamp(21px,3vw,72px)}
   display:flex;justify-content:space-between;align-items:flex-end;
   margin-block:auto;padding-block:clamp(20px,3svh,56px);
   font-size:min(5.08vw,120px);font-size:5.3cqi;font-weight:400;
-  line-height:1.12;letter-spacing:-.045em;
+  line-height:1.22;letter-spacing:.006em;
   text-align:left;white-space:nowrap;text-spacing-trim:space-all;
 }
 .slogan-lead {display:grid;grid-template-columns:max-content max-content;justify-items:start;align-items:baseline}
 .home-slogan > span:last-child {text-align:right}
-.home-slogan b {font-weight:inherit;color:var(--r)}
+/* Both marks share one grid column. Remove the wide left bearing of U+FF01. */
+.home-slogan b {margin-inline-start:-.335em;font-weight:inherit;color:var(--r)}
 .home-slogan b:last-of-type {color:var(--b)}
 @media(max-width:760px) {
   .home-slogan {
@@ -139,7 +140,7 @@ footer {margin-bottom:0;padding-block:clamp(21px,3vw,72px)}
 .studio-name {width:100%;align-self:start}
 .studio-description {
   margin-top:var(--copy-gap);
-  font-size:clamp(15px,1.1vw,24px);
+  font-size:clamp(16px,1.17vw,24px);
   line-height:var(--label-line);
 }
 .studio-description span {display:block;margin-top:var(--pair-gap);line-height:inherit;text-wrap:balance}
@@ -154,7 +155,7 @@ footer {margin-bottom:0;padding-block:clamp(21px,3vw,72px)}
 /* The height of the wordmark must not determine the heading-to-copy gap. */
 .meaning {line-height:var(--body-line);margin-top:var(--copy-gap);text-wrap:pretty}
 .meaning p[lang=en] {margin-top:var(--paragraph-gap);line-height:inherit}
-.meaning span[lang=en] {line-height:1}
+.meaning span[lang=en] {line-height:1;vertical-align:.035em}
 .home-ball {
   position:fixed;top:0;left:0;z-index:5;border-radius:50%;
   appearance:none;background:#e34a39;user-select:none;will-change:transform;
@@ -202,6 +203,7 @@ footer {margin-bottom:0;padding-block:clamp(21px,3vw,72px)}
 .methods {list-style:none;margin:0;padding:0;display:grid;gap:clamp(16px,1.25vw,24px);line-height:var(--short-line)}
 .methods li {display:grid;grid-template-columns:10.5em minmax(0,1fr);align-items:baseline}
 .methods h3 {font-size:1em;line-height:inherit}
+.methods p {text-wrap:balance}
 .methods h3 span {margin-left:var(--inline-gap);line-height:1.1}
 .methods p span {display:block;margin-top:var(--pair-gap);line-height:inherit;text-wrap:pretty}
 @media(max-width:1980px) {
@@ -230,7 +232,7 @@ footer {margin-bottom:0;padding-block:clamp(21px,3vw,72px)}
   .methods li {grid-template-columns:1fr;gap:var(--meta-gap)}
   .methods h3 span {display:inline;margin:0 0 0 var(--inline-gap);line-height:1.1}
 }
-@container (max-width:350px) {
+@container (max-width:310px) {
   .framework h2 {align-items:flex-start}
   .framework .ache-mark {margin-top:.2em}
   .framework h2 [lang=en] {display:block;margin:var(--heading-pair-gap) 0 0;line-height:inherit}
@@ -240,7 +242,7 @@ footer {margin-bottom:0;padding-block:clamp(21px,3vw,72px)}
   :root {--mast:72px;--edge:clamp(16px,4.8vw,30px)}
   .masthead,.statement {column-gap:clamp(8px,2vw,14px)}
   .masthead nav {grid-column:4 / -1}
-  .masthead nav a {--marker:.43em;font-size:clamp(12px,3.18vw,14px);min-height:44px;justify-content:flex-end}
+  .masthead nav a {--marker:.43em;font-size:clamp(13px,3.55vw,16px);min-height:44px;justify-content:flex-end}
   .masthead nav a::after {left:-.72em}
   .masthead .signature {width:min(100%,119px);min-height:36px}
   .statement {padding-block:clamp(40px,7svh,72px) var(--section-gap);row-gap:var(--section-gap)}
@@ -252,7 +254,7 @@ footer {margin-bottom:0;padding-block:clamp(21px,3vw,72px)}
   .project-type [lang=en] {display:block;margin:2px 0 0}
 }
 @media(max-width:480px) {
-  .masthead nav a {--caps-track:.016em;letter-spacing:.035em}
+  .masthead nav a {--latin-size:1.04em;--caps-track:.012em;letter-spacing:.035em}
   .masthead nav a::after {top:calc(var(--nav-line) + var(--nav-gap) + (var(--nav-line) - var(--marker)) / 2)}
 }
 
@@ -341,5 +343,5 @@ html:is(.enter,.screening) .invitation {
 @media(max-height:530px) and (orientation:landscape) {
   .invitation {top:59.5%;gap:12px}
   .enter-site {min-height:42px;min-width:132px;font-size:14px}
-  .motto {font-size:16px}
+  .motto {font-size:16px;font-weight:700}
 }
