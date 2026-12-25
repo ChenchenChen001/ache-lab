@@ -45,9 +45,9 @@
 .work-options a[aria-current] {color:var(--ink)}
 .work-options a[aria-current]::after {transform:scaleX(1)}
 .work-options a[aria-current] sup {color:#ba3528}
-@media (max-width:1120px) {
+@container page (width < 72rem) {
   .work-index {--filter-height:74px}
-  .work-options {gap:clamp(24px,5vw,42px);padding-block:6px 12px}
+  .work-options {gap:clamp(1rem,3vw,42px);padding-block:6px 12px}
   .work-options a {
     display:grid;grid-template-columns:auto 1fr;justify-items:start;
     line-height:1.3em;gap:.12em 0;align-content:center;min-height:56px;padding-bottom:5px;
@@ -55,32 +55,32 @@
   .work-options a sup {grid-column:2;grid-row:1;justify-self:start;margin-left:.4em;transform:translateY(-.26em)}
   .work-options a [lang=en] {grid-column:1/-1;line-height:inherit}
 }
-@container page (width < 37rem) {
-  .work-options {gap:.25rem;justify-content:space-between;overflow-x:auto}
-  .work-options a {flex:none;font-size:clamp(.875rem,3.9vw,1.125rem)}
+@container page (width < 44rem) {
+  .work-options {gap:.5rem;justify-content:space-between}
+  .work-options a {font-size:clamp(.9375rem,3.4vw,1.125rem)}
   .work-options a sup {margin-left:.2em}
 }
 @media (max-width:460px) {
   .work-options a {letter-spacing:.016em;--latin-track:0em}
 }
-@container page (width < 29rem) {
+@container page (width < 34rem) {
   .work-index {--filter-height:86px}
-  .work-options a {min-height:68px;align-content:start;font-size:clamp(.875rem,3.9vw,1rem)}
+  .work-options a {min-height:68px;align-content:start;font-size:1rem}
   .work-options a [lang=en] {white-space:normal;max-width:min-content;line-height:1.23}
 }
-@media (max-width:345px) {
-  .work-options {margin-inline:-6px}
-  .work-options a sup {margin-left:.08em}
-}
-/* Large text on a narrow device needs another row, outside the sticky area. */
-@container page (width < 18rem) {
+/* Two rows of three keep all six bilingual filters visible on a phone. */
+@container page (width < 26rem) {
   .work-index {--filter-height:0px}
   .work-options {
-    position:static;display:grid;grid-template-columns:repeat(3,1fr);
-    gap:.625rem .25rem;margin-inline:0;
+    position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:.625rem .25rem;background:transparent;
   }
-  .work-options a {min-height:0;padding-bottom:.5rem}
+  .work-options a {min-height:44px;justify-self:start;font-size:var(--small-size);padding-bottom:.5rem}
+  .work-options a [lang=en] {max-width:100%}
   .work-options a sup {transform:translateY(-.15em)}
+}
+@container page (width < 17rem) {
+  .work-options a {font-size:.875rem}
 }
 @media (max-height:500px) {
   .work-index {--filter-height:0px}

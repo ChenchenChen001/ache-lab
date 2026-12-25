@@ -14,7 +14,7 @@ function motion(el,frames,duration=530){
 const workControl=$('.work-control');
 // Only the artwork inside the print margins belongs in the frame.
 const artClass=id=>id==='signposts-poster'?'print-area':'';
-function cover(p,i,list,heading='h2',eager=i<3){
+function cover(p,i,list,heading='h2',eager=i<3,section=p.group){
  const title=name(p)+(p.en?'':`<small>${bi(p.type,p.typEn)}</small>`);
  // Preserve panoramas and film posters in every filtered grid.
  const hasWideCover=columns=>{
@@ -22,19 +22,25 @@ function cover(p,i,list,heading='h2',eager=i<3){
   return list.slice(start,start+columns).some(item=>item.wide);
  };
  const shape=[1,2,3].filter(hasWideCover).map(n=>'wide-'+n).join(' ');
- return `<a id="p-${p.id}" class="work-cover ${shape}" href="#project/${p.id}">
+ const tileId=section===p.group?'p-'+p.id:'p-'+section+'-'+p.id;
+ return `<a id="${tileId}" class="work-cover ${shape}" href="#project/${p.id}">
   <span class="cover-art"><img draggable="false" src="${media[p.cover??p.imgs[0][0]]}" alt="" ${eager&&!location.hash.startsWith('#project/')?'':'loading="lazy"'}></span>
   <${heading} class="cover-title">${title}</${heading}>
  </a>`;
 }
-// The overview, filters and next-project links share the same order.
+// Shared projects have one reader. List primary works first within each filter.
 const categories=Object.keys(groups).filter(key=>key!=='all');
-const groupedWork=Object.fromEntries(categories.map(key=>[key,work.filter(p=>p.group===key)]));
-const workIn=group=>group==='all'?categories.flatMap(key=>groupedWork[key]):groupedWork[group];
+const primary=Object.fromEntries(categories.map(key=>[key,work.filter(p=>p.group===key)]));
+const groupedWork=Object.fromEntries(categories.map(key=>[
+ key,primary[key].concat(work.filter(p=>p.alsoIn?.includes(key)))
+]));
+// Count and traverse each work only once in All, even with multiple placements.
+const allWork=categories.flatMap(key=>primary[key]);
+const workIn=group=>group==='all'?allWork:groupedWork[group];
 function workSections(){
  return categories.map((key,section)=>{
   const projects=workIn(key);
-  const cards=projects.map((p,i)=>cover(p,i,projects,'h3',section===0&&i<3));
+  const cards=projects.map((p,i)=>cover(p,i,projects,'h3',section===0&&i<3,key));
   return `<section class="work-section" aria-labelledby="category-${key}">
    <h2 id="category-${key}">${bi(...groups[key])}</h2>
    <div class="work-grid">${cards.join('')}</div>
@@ -429,7 +435,7 @@ function update(isInitial=false){
  if(p){
   const [k,g]=(nextBase||'').split('/');
   const origin=k==='work'?workPath(g):'work';
-  nextBase=origin===workPath(p.group)?origin:'work';
+  nextBase=origin!=='work'&&workIn(g).includes(p)?origin:'work';
  }
  if(opened)collapse();
  renderPage(nextBase);
@@ -437,7 +443,7 @@ function update(isInitial=false){
  document.title='ACHE LAB — '+(p?[p.zh,p.en||p.type+' / '+p.typEn].join(' / '):({work:workTitle,space:'Co-Cell 空间导览 / Spatial tour',team:founders[0].role.join(' / '),shop:'商品 / Shop',home:'首页 · 核心理念 / Home · Philosophy',intro:'开场 / Intro'})[nextBase.split('/')[0]]);
  if(p){
   if(!old||nextBase!==prevBase){
-   anchor=prevBase===nextBase?{where:window.scrollY,w:innerWidth,id:p.id}:kept?.anchor||null;
+   anchor=prevBase===nextBase?{where:window.scrollY,w:innerWidth,id:p.id,tile:history.state?.tile}:kept?.anchor||null;
   }
   $('.work-index').hidden=true;
   workControl.classList.add('in-project');
@@ -453,7 +459,7 @@ function update(isInitial=false){
   motion(page,[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],350);
   page.focus({preventScroll:true});
  }else if(old&&nextBase===prevBase){
-  const tile=$('#p-'+(anchor?.id||old.id));
+  const tile=document.getElementById(anchor?.tile||kept?.tile)||$('#p-'+(anchor?.id||old.id));
   if(kept?.w===innerWidth)place(kept.y);
   else if(anchor?.w===innerWidth)place(anchor.where);
   else tile.scrollIntoView({block:'center'});
@@ -470,7 +476,7 @@ function update(isInitial=false){
   }
  }
 }
-function navigate(hash,replace=false){
+function navigate(hash,replace=false,tile=null){
  if(!hash)return;
  const id=hash.split('/')[1];
  const fromTour=base==='space'&&hash==='#project/co-cell';
@@ -485,10 +491,10 @@ function navigate(hash,replace=false){
  const origin=hash.startsWith('#project/')&&items.some(p=>p.id===id)?base:null;
  if(location.hash===hash){place(0);return}
  try{
-  if(!replace){const snapshot={id:opened?.id||null,anchor:opened?anchor:null,zone,y:window.scrollY,w:innerWidth};
+  if(!replace){const snapshot={id:opened?.id||null,anchor:opened?anchor:null,tile,zone,y:window.scrollY,w:innerWidth};
     history.replaceState({...history.state,snapshot},'')}
   const openedFromList=!!origin&&(opened?!!history.state?.openedFromList:base.startsWith('work'));
-  history[replace?'replaceState':'pushState']({origin,openedFromList,fromTour,tourOrigin},'',hash)
+  history[replace?'replaceState':'pushState']({origin,openedFromList,fromTour,tourOrigin,tile:tile||anchor?.tile},'',hash)
  }
  catch{if(replace)location.replace(hash);else location.hash=hash;return}
  update()
@@ -502,7 +508,7 @@ document.addEventListener('click',e=>{
  if(!a||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||e.defaultPrevented)return;
  e.preventDefault();
  const fromFilter=a.closest('.work-options');
- navigate(a.hash,!!opened&&a.hash.startsWith('#project/'));
+ navigate(a.hash,!!opened&&a.hash.startsWith('#project/'),a.matches('.work-cover')?a.id:null);
  if(fromFilter) $('.work-options [aria-current]').focus({preventScroll:true});
 });
 $('#up').onclick=()=>window.scrollTo({top:0,behavior:reduce.matches?'instant':'smooth'});

@@ -1,4 +1,18 @@
 const media = {
+  "frame-01": "media/frame-01.webp",
+  "frame-02": "media/frame-02.webp",
+  "frame-03": "media/frame-03.webp",
+  "frame-04": "media/frame-04.webp",
+  "frame-05": "media/frame-05.webp",
+  "frame-06": "media/frame-06.webp",
+  "frame-07": "media/frame-07.webp",
+  "frame-08": "media/frame-08.webp",
+  "frame-09": "media/frame-09.webp",
+  "frame-10": "media/frame-10.webp",
+  "frame-11": "media/frame-11.webp",
+  "frame-12": "media/frame-12.webp",
+  "frame-13": "media/frame-13.webp",
+  "frame-14": "media/frame-14.webp",
   "42": "media/42.jpg",
   "52": "media/52.jpg",
   "58": "media/58.jpg",
@@ -107,6 +121,20 @@ const media = {
 };
 
 const mediaSizes = {
+  "frame-01": [2400, 1600],
+  "frame-02": [2400, 1600],
+  "frame-03": [1440, 2160],
+  "frame-04": [1440, 2160],
+  "frame-05": [1440, 2160],
+  "frame-06": [1440, 2160],
+  "frame-07": [1440, 2160],
+  "frame-08": [1440, 2160],
+  "frame-09": [1440, 2160],
+  "frame-10": [1440, 2160],
+  "frame-11": [1440, 2160],
+  "frame-12": [1440, 2160],
+  "frame-13": [2400, 1600],
+  "frame-14": [1440, 2160],
   "42": [1059, 618],
   "52": [978, 834],
   "58": [1440, 813],
@@ -218,6 +246,7 @@ const groups = {
   brand:['品牌','Brand'],
   design:['设计','Design'],
   film:['影像','Moving Image'],
+  art:['艺术','Art'],
   research:['研究','Research']
 };
 const work = [
@@ -337,7 +366,7 @@ const work = [
     ]
   },
   {
-    id:"signposts", group:"film", wide:true, zh:"临时路标", en:"Temporary Signposts",
+    id:"signposts", group:"film", alsoIn:["art"], wide:true, zh:"临时路标", en:"Temporary Signposts",
     team:["导演　汪晨安","Directed by Wang Chenan"],
     type:"生成式影像短片", typEn:"Generative short film", duration:1109.717,
     preview:{slug:"trailer",zh:"宣传片",en:"Trailer",duration:48.333},
@@ -508,7 +537,7 @@ const work = [
     ]
   },
   {
-    id:"walking-into-the-light", group:"film", wide:true, zh:"我走进光里时", en:"Walking into the Light",
+    id:"walking-into-the-light", group:"film", alsoIn:["art"], wide:true, zh:"我走进光里时", en:"Walking into the Light",
     team:["导演、制片人　汪晨安","Directed and produced by Wang Chenan"],
     type:"心理叙事短片", typEn:"Psychological short film", duration:976.833,
     preview:{slug:"teaser",zh:"先导片",en:"Teaser",duration:37.75},
@@ -722,6 +751,67 @@ const work = [
       ["future-process","从需求协商到空间校验的系统流程","From negotiated requests to spatial checks"],
       ["future-model","双层空间模型 · 系统演示画面","Two-storey model · System demonstration"],
       [210,"系统展板","System overview"]
+    ]
+  },
+  {
+    id:"figure-frame", group:"art", wide:true, zh:"死（似）人架子", en:"Dead (Humanlike) Frames",
+    type:"钢筋装置系列 · 2026", typEn:"Six rebar installations · 2026",
+    team:["团队带领　汪晨安（阿辰）","Team lead　Wang Chen’an (Chen)"],
+    q:"身体离场后，几根钢筋还像一个人吗？",
+    qEn:"How few lines does it take to see a body?",
+    body:"沿楼梯走上去，墙边的钢筋像在迈步、伸手、相拥。我们从艺术史中的人物形象里提取姿态和支点，用六件装置回应群展《时间的闪词》的六个章节。2026 年 11 月 13 日至 12 月 18 日，作品在杭州 BAC 艺术社区 BRITA 131 Gallery 展出。",
+    bodyEn:"As you climb the stairs, the bars along the wall seem to step forward, reach out and embrace. We traced gestures and points of balance in works of art to make six figures, one for each chapter of the group exhibition Epiphany-mots of time. The series was shown at BRITA 131 Gallery, BAC Art Community, Hangzhou, from 13 November to 18 December 2026.",
+    notes:[
+      {
+        before:"frame-04", title:"01　失序间", titleEn:"In disarray",
+        zh:"两根长杆在下方交叉，落地时又分开。往上看，一条弧线和一根向外伸的短杆把视线引向一侧。贾科梅蒂《行走的人》和《指向的人》里的两个动作，在这里共用一副架子。",
+        en:"Two long bars cross and then part at the floor. Above them, a curve and a short projecting bar draw the eye sideways. The stride of Alberto Giacometti’s Walking Man and the gesture of his Pointing Man share a single frame."
+      },
+      {
+        before:"frame-05", title:"02　针与线", titleEn:"Needle and thread",
+        zh:"《空竹》里，手中的线把人和周围的空间连在一起。这里的线换成了钢筋。站在正面，三角形层层叠起。走到侧面，才看清各根斜杆之间的距离。",
+        en:"In Germaine Richier’s Le Diabolo, threads connect the player’s hands to the space around her. Here, steel takes the place of thread. From the front the triangles overlap. A step to the side reveals the space between the bars."
+      },
+      {
+        before:"frame-07", title:"03　&infin;之内", titleEn:"Within infinity",
+        zh:"布朗库西的《吻》把相拥的两个人合成一个紧密的体块。我们把两道横杆放在不同高度，用斜线相连。人走过时，墙上的影子一会儿和钢筋合在一起，一会儿又分开。",
+        en:"Constantin Brancusi’s The Kiss brings two figures together in a single block. We left the embrace open, linking two horizontal bars at different heights with diagonals. As you walk past, the bars and their shadows meet and part."
+      },
+      {
+        before:"frame-09", title:"04　终死者的深渊", titleEn:"Facing mortality",
+        zh:"一根立杆托住前倾的轮廓，四周空了下来。我们从《思想者》低头沉思的姿态里留下这一处倾斜。走到这里，脚步也跟着慢了下来。",
+        en:"A single upright holds a tilted outline in a stretch of empty space. What remains of Auguste Rodin’s The Thinker is the forward inclination of the head. The pause in the sequence invites a pause in your own stride."
+      },
+      {
+        before:"frame-11", title:"05　风经过的地方", titleEn:"Where the wind passes",
+        zh:"门洞里，细杆向一侧倾斜，两个支点一前一后，像刚跨过门槛。波丘尼在《空间中连续性的独特形体》中表现的迈步动作，在这里有了一个具体的去处。",
+        en:"Thin bars lean through a doorway, one foot ahead of the other. The stride in Umberto Boccioni’s Unique Forms of Continuity in Space now has a particular threshold to cross."
+      },
+      {
+        before:"frame-13", title:"06　锚点", titleEn:"An anchor point",
+        zh:"《雾海上的漫游者》里，脚下是岩石，眼前是雾。最后一件装置把这两个落点拉开。低处的框架贴着地面，向上探出的线条把视线带向远处。人站稳了，前方依然看不清。",
+        en:"In Caspar David Friedrich’s Wanderer Above the Sea of Fog, the ground is solid and the view uncertain. The last figure separates these two points of attention. A low frame rests on the floor while a line reaches up and draws the eye into the distance."
+      }
+    ],
+    pairs:[
+      ["frame-02","frame-03"],["frame-05","frame-06"],["frame-07","frame-08"],
+      ["frame-09","frame-10"],["frame-11","frame-12"],["frame-13","frame-14"]
+    ],
+    imgs:[
+      ["frame-01","楼梯旁的前三件装置","The first three figures beside the stairs"],
+      ["frame-02","沿楼梯向上看","Looking up the stairs"],
+      ["frame-03","从通道看向展区","View from the passage"],
+      ["frame-04","失序间 · 迈步与指向","In disarray · Walking and pointing"],
+      ["frame-05","针与线 · 正面","Needle and thread · Front view"],
+      ["frame-06","针与线 · 侧面与投影","Needle and thread · Side view and shadow"],
+      ["frame-07","无限之内 · 交叉的线条","Within infinity · Crossing lines"],
+      ["frame-08","无限之内 · 架子与影子","Within infinity · Frame and shadow"],
+      ["frame-09","终死者的深渊 · 窗边","Facing mortality · By the window"],
+      ["frame-10","终死者的深渊 · 倾斜的轮廓","Facing mortality · The inclined outline"],
+      ["frame-11","风经过的地方 · 门洞","Where the wind passes · The doorway"],
+      ["frame-12","风经过的地方 · 两个支点","Where the wind passes · Points of support"],
+      ["frame-13","锚点 · 低处的框架","An anchor point · The low frame"],
+      ["frame-14","锚点 · 向上伸出的线条","An anchor point · A line reaching upward"]
     ]
   }
 ];
