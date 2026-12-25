@@ -299,7 +299,8 @@ function mountSiteBall(main,modal,reduced,initialDiameter) {
     function textLines(area) {
       const range=document.createRange();
       for (const block of area.querySelectorAll('p,h1,h2,h3,.tour-bottom > div,.plan-footer > span')) {
-        if (block.matches('.cover-title,.work-index > h1')) continue;
+        if (block.matches('.work-index > h1')) continue;
+        if (block.matches('.cover-title') && getComputedStyle(block).position==='absolute') continue;
         const bounds=block.getBoundingClientRect();
         if (!bounds.width || bounds.bottom<0 || bounds.top>h) continue;
         const walk=document.createTreeWalker(block,NodeFilter.SHOW_TEXT);
@@ -329,7 +330,7 @@ function mountSiteBall(main,modal,reduced,initialDiameter) {
       if (panel) add(panel,null,Math.min(pad,Math.max(0,panel.left-2.5*r)));
       protect(page,'.work-options,.adjacent,.ctrl,.tour-jump,.route-tabs,.plan-zoom,#play-tour,.textlink,.product-views');
       protect(page,'.studio-name,.ache-mark',0);
-      for (const el of page.querySelectorAll('.work-cover,.project-image,.person-photo,.product-photo,.scene,.plan')) artwork(el);
+      for (const el of page.querySelectorAll('.cover-art,.project-image,.person-photo,.product-photo,.scene,.plan')) artwork(el);
       textLines(page);
       divider=page.querySelector('.statement')?.getBoundingClientRect().bottom;
     }

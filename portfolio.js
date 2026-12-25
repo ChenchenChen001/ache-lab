@@ -23,7 +23,7 @@ function cover(p,i,list,heading='h2',eager=i<3){
  };
  const shape=[1,2,3].filter(hasWideCover).map(n=>'wide-'+n).join(' ');
  return `<a id="p-${p.id}" class="work-cover ${shape}" href="#project/${p.id}">
-  <img draggable="false" src="${media[p.cover??p.imgs[0][0]]}" alt="" ${eager&&!location.hash.startsWith('#project/')?'':'loading="lazy"'}>
+  <span class="cover-art"><img draggable="false" src="${media[p.cover??p.imgs[0][0]]}" alt="" ${eager&&!location.hash.startsWith('#project/')?'':'loading="lazy"'}></span>
   <${heading} class="cover-title">${title}</${heading}>
  </a>`;
 }
@@ -169,7 +169,7 @@ function showImage(id,zh,en,context=null){
  const translation=document.createElement('span');
  translation.lang='en';
  translation.textContent=en;
- $('#zoom-name').replaceChildren(zh+' / ',translation);
+ $('#zoom-name').replaceChildren(zh,translation);
  $('#image-nav').hidden=!gallery;
  $('#image-count').textContent=gallery?two(gallery.index+1)+' / '+two(gallery.project.imgs.length):'';
  widthButton.hidden=height<width*1.5;

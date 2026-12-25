@@ -21,7 +21,10 @@ body:where(:has(> .masthead:not([hidden]))) {
 body:has(.philosophy) {--wash:64%;--ink-opacity:.38}
 body:has(.reader) {--wash:81%;--ink-opacity:.17}
 @media (max-width:760px) {
-  body:has(> .masthead:not([hidden])) {--plate:url("media/print-plate-small.png")}
+  body:has(> .masthead:not([hidden])) {
+    --plate:url("media/print-plate-small.png");--wash:81%;--ink-opacity:.17;
+  }
+  body:has(.philosophy) {--ink-opacity:.23}
 }
 @media screen and (forced-colors:none) {
   body:has(> .masthead:not([hidden]))::before,
@@ -48,6 +51,7 @@ body:has(.reader) {--wash:81%;--ink-opacity:.17}
   display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:var(--g);
 }
 .masthead {
+  container:mast / inline-size;
   height:var(--mast);
   padding-top:clamp(18px,1.45vw,34px);
   align-items:start;justify-content:normal;row-gap:0;
@@ -143,7 +147,7 @@ footer {margin-bottom:0;padding-block:clamp(21px,3vw,72px)}
   font-size:clamp(16px,1.17vw,24px);
   line-height:var(--label-line);
 }
-.studio-description span {display:block;margin-top:var(--pair-gap);line-height:inherit;text-wrap:balance}
+.studio-description span {display:block;margin-top:var(--pair-gap);line-height:inherit;text-wrap:balance;overflow-wrap:anywhere}
 .principle h1,.framework h2 {
   line-height:var(--title-line);
 }
@@ -237,12 +241,12 @@ footer {margin-bottom:0;padding-block:clamp(21px,3vw,72px)}
   .framework .ache-mark {margin-top:.2em}
   .framework h2 [lang=en] {display:block;margin:var(--heading-pair-gap) 0 0;line-height:inherit}
 }
-@media(max-width:959px) {.studio-description {font-size:14px}}
+@media(min-width:761px) and (max-width:959px) {.studio-description {font-size:var(--small-size)}}
 @media(max-width:760px) {
   :root {--mast:72px;--edge:clamp(16px,4.8vw,30px)}
   .masthead,.statement {column-gap:clamp(8px,2vw,14px)}
   .masthead nav {grid-column:4 / -1}
-  .masthead nav a {--marker:.43em;font-size:clamp(13px,3.55vw,16px);min-height:44px;justify-content:flex-end}
+  .masthead nav a {--marker:.43em;font-size:clamp(.875rem,4.1vw,1rem);min-height:44px;justify-content:flex-end}
   .masthead nav a::after {left:-.72em}
   .masthead .signature {width:min(100%,119px);min-height:36px}
   .statement {padding-block:clamp(40px,7svh,72px) var(--section-gap);row-gap:var(--section-gap)}
@@ -250,7 +254,11 @@ footer {margin-bottom:0;padding-block:clamp(21px,3vw,72px)}
   .studio-name {grid-column:1 / 3;align-self:center}
   .studio-description {grid-column:4 / -1;align-self:center;margin-top:0}
   .principle,.framework {grid-column:1 / -1}
-  .methods {gap:1.125rem}
+  .principle h1 {font-size:1.125rem}
+  .framework h2 {font-size:1.0625rem}
+  .methods {gap:1.25rem}
+  .methods h3 {font-size:1rem}
+  .methods p {font-size:1rem;line-height:1.65}
   .project-type [lang=en] {display:block;margin:2px 0 0}
 }
 @media(max-width:480px) {
@@ -258,8 +266,22 @@ footer {margin-bottom:0;padding-block:clamp(21px,3vw,72px)}
   .masthead nav a::after {top:calc(var(--nav-line) + var(--nav-gap) + (var(--nav-line) - var(--marker)) / 2)}
 }
 
-@media(max-width:369px) {
-  .masthead nav {grid-column:3 / -1}
+@container mast (width < 26rem) {
+  .masthead nav {grid-column:3 / -1;column-gap:4px;margin-left:4px}
+  .masthead .signature {width:94%}
+}
+
+@media(max-width:340px) {
+  .masthead nav {margin-inline:0 -6px}
+  .masthead nav a {--latin-size:1em;--caps-track:.01em}
+  .masthead .signature {width:90%}
+}
+
+/* When the user increases text size, reserve more of the grid for labels. */
+@container mast (width < 18rem) {
+  .masthead .signature {grid-column:1 / 2;width:100%}
+  .masthead nav {grid-column:2 / -1;column-gap:2px;margin-inline:0 -6px}
+  .masthead nav a {--latin-size:1em;--caps-track:.005em}
 }
 
 /* Only the film is visible until the wordmark settles. */
@@ -337,7 +359,7 @@ html:is(.enter,.screening) .invitation {
 @media(max-aspect-ratio: 1/1) {
   .print {width:100%;width:clamp(100cqw,60cqh,112cqw);aspect-ratio:3/5;top:max(50%,calc(100cqh - 93.333cqw));transform:translate(-50%,-50%)}
   .invitation {top:52%;gap:clamp(22px,4.8vw,42px)}
-  .motto {font-size:clamp(17px,3.6vw,30px);letter-spacing:.025em}
+  .motto {font-size:clamp(1.125rem,3.6vw,30px);font-weight:700;letter-spacing:.025em}
   .motto span {max-width:min(19em,92vw);margin-inline:auto;text-wrap:balance}
 }
 @media(max-height:530px) and (orientation:landscape) {
