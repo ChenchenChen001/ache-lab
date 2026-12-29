@@ -754,63 +754,84 @@ const work = [
     ]
   },
   {
-    id:"figure-frame", group:"art", wide:true, zh:"死（似）人架子", en:"Dead (Humanlike) Frames",
-    type:"钢筋装置系列 · 2026", typEn:"Six rebar installations · 2026",
+    id:"figure-frame", group:"art", wide:true, cover:"frame-01", leadImage:true,
+    zh:"似（死）人架子", en:"Dead (Humanlike) Frames",
+    type:"钢筋装置六件 · 2026", typEn:"Six rebar installations · 2026",
     team:["团队带领　汪晨安（阿辰）","Team lead　Wang Chen’an (Chen)"],
-    q:"身体离场后，几根钢筋还像一个人吗？",
-    qEn:"How few lines does it take to see a body?",
-    body:"沿楼梯走上去，墙边的钢筋像在迈步、伸手、相拥。我们从艺术史中的人物形象里提取姿态和支点，用六件装置回应群展《时间的闪词》的六个章节。2026 年 11 月 13 日至 12 月 18 日，作品在杭州 BAC 艺术社区 BRITA 131 Gallery 展出。",
-    bodyEn:"As you climb the stairs, the bars along the wall seem to step forward, reach out and embrace. We traced gestures and points of balance in works of art to make six figures, one for each chapter of the group exhibition Epiphany-mots of time. The series was shown at BRITA 131 Gallery, BAC Art Community, Hangzhou, from 13 November to 18 December 2026.",
+    q:"楼梯旁，站着几个人？",
+    qEn:"How many people are standing by the stairs?",
+    body:"表盘上的每一分钟都一样长。一次突然的告别，却能把日子分成「之前」和「之后」。杭州群展《时间的闪词》关注那些让人意识到时间流逝的瞬间。我们为展览的六个章节各做了一副钢筋架子。我们想留下的，是你从几根线条里认出一个人的那一刻。",
+    bodyEn:"Every minute on a clock is the same length. A sudden goodbye can divide our lives into a before and an after. For Epiphany-mots of time, a group exhibition in Hangzhou about moments like these, we built one rebar frame for each of its six chapters. We wanted to catch the instant you recognise a person in a handful of lines.",
     notes:[
       {
-        before:"frame-04", title:"01　失序间", titleEn:"In disarray",
-        zh:"两根长杆在下方交叉，落地时又分开。往上看，一条弧线和一根向外伸的短杆把视线引向一侧。贾科梅蒂《行走的人》和《指向的人》里的两个动作，在这里共用一副架子。",
-        en:"Two long bars cross and then part at the floor. Above them, a curve and a short projecting bar draw the eye sideways. The stride of Alberto Giacometti’s Walking Man and the gesture of his Pointing Man share a single frame."
+        before:"frame-01", title:"往旁边走几步", titleEn:"A few steps to the side",
+        zh:"从楼梯下往上看，三副架子几乎叠成了一个人。走到侧面，才看清它们分别站在三级平台上。高处的人迈步，中间的人牵线，低处的两个人正抱在一起。钢筋一直没动。只用走几步的时间，一个人就变成了四个人。",
+        en:"From below, three frames line up to form a single figure. Step to the side and they separate. At the top, someone strides forward. In the middle, a figure holds a string. At the bottom, two people embrace. The steel has stayed still. In the time it took you to walk a few steps, one person has become four."
+      },
+      {
+        before:"frame-03", beside:"left", title:"「似」与「死」", titleEn:"A change of tone",
+        zh:"「似」和「死」只差一个声调。前一个字说它像人，后一个字提醒我们，肉身已经离场。我们从艺术史中选了几个姿态，拿掉面孔、衣服和肌肉，只看身体朝向哪里，靠什么站稳。平常藏在墙里的钢筋，这一次站到了墙外。",
+        en:"In Mandarin, the syllable si means “to resemble” in one tone and “to die” in another. The body is gone, yet its gesture remains. We took poses from sculptures and paintings, leaving out faces, clothes and muscles. We kept the direction of each movement and the points that carry its weight. Steel normally hidden inside a wall now stands in front of it."
+      },
+      {
+        before:"frame-04", beside:"right", title:"01　失序间", titleEn:"In disarray",
+        zh:"贾科梅蒂的《行走的人》正在迈步，《指向的人》伸手指向一旁。我们把两个动作放在同一副架子上。下方的斜杆已经跨出去，上方伸出的短杆却指向另一边。脚已经动了，该往哪里走？",
+        en:"We gave one frame the stride of Alberto Giacometti’s Walking Man and the outstretched arm of his Pointing Man. The long bars below take a step while a short bar above points off to one side. The figure is already moving. Which way should it go?"
       },
       {
         before:"frame-05", title:"02　针与线", titleEn:"Needle and thread",
-        zh:"《空竹》里，手中的线把人和周围的空间连在一起。这里的线换成了钢筋。站在正面，三角形层层叠起。走到侧面，才看清各根斜杆之间的距离。",
-        en:"In Germaine Richier’s Le Diabolo, threads connect the player’s hands to the space around her. Here, steel takes the place of thread. From the front the triangles overlap. A step to the side reveals the space between the bars."
+        zh:"《空竹》里，两只手隔得再远，也被一根线牵着。我们把这根线换成了钢筋。正面看，三角形层层相叠。绕到侧面，才分得清哪些线真的接在一起，哪些只是看起来相交。",
+        en:"A single string connects the player’s hands in Germaine Richier’s Le Diabolo, however far apart they move. We replaced the string with steel. From the front, triangles overlap. From the side, you can tell which bars actually meet and which only seem to cross."
       },
       {
         before:"frame-07", title:"03　&infin;之内", titleEn:"Within infinity",
-        zh:"布朗库西的《吻》把相拥的两个人合成一个紧密的体块。我们把两道横杆放在不同高度，用斜线相连。人走过时，墙上的影子一会儿和钢筋合在一起，一会儿又分开。",
-        en:"Constantin Brancusi’s The Kiss brings two figures together in a single block. We left the embrace open, linking two horizontal bars at different heights with diagonals. As you walk past, the bars and their shadows meet and part."
+        zh:"布朗库西把《吻》里相拥的两个人刻在同一块石头里。我们在两人之间留出空隙，用斜杆连起两道高低不同的横杆。绕着它走，墙上的影子时而贴近钢筋，时而离开。同一个拥抱，有了许多种距离。",
+        en:"Constantin Brancusi carved the two figures in The Kiss from a single block of stone. We left the space inside the embrace open. Diagonals link two horizontal bars at different heights. As you walk around the piece, the shadows seem to touch the steel and pull away again. The distance inside a single embrace keeps changing."
       },
       {
         before:"frame-09", title:"04　终死者的深渊", titleEn:"Facing mortality",
-        zh:"一根立杆托住前倾的轮廓，四周空了下来。我们从《思想者》低头沉思的姿态里留下这一处倾斜。走到这里，脚步也跟着慢了下来。",
-        en:"A single upright holds a tilted outline in a stretch of empty space. What remains of Auguste Rodin’s The Thinker is the forward inclination of the head. The pause in the sequence invites a pause in your own stride."
+        zh:"《思想者》把下巴抵在手上。我们留下一根立杆，托着向前倾斜的轮廓。前面几副架子还在迈步、牵线、相拥，到了这里，动作停了下来。一个人知道自己能用的时间有限，会怎样度过它？",
+        en:"Auguste Rodin’s Thinker rests his chin on his hand. Here, one upright supports a tilted outline. After the stride, the pull of a string and the embrace, movement comes to a stop. How do we spend the time we have once we know it will run out?"
       },
       {
         before:"frame-11", title:"05　风经过的地方", titleEn:"Where the wind passes",
-        zh:"门洞里，细杆向一侧倾斜，两个支点一前一后，像刚跨过门槛。波丘尼在《空间中连续性的独特形体》中表现的迈步动作，在这里有了一个具体的去处。",
-        en:"Thin bars lean through a doorway, one foot ahead of the other. The stride in Umberto Boccioni’s Unique Forms of Continuity in Space now has a particular threshold to cross."
+        zh:"波丘尼的《空间中连续性的独特形体》让人看见迈步时迎面而来的风。我们把这一步放在门洞里。两处支点一前一后，身体已经向前倾，后脚还留在原地。",
+        en:"In Umberto Boccioni’s Unique Forms of Continuity in Space, you can almost see the air pressing against a striding figure. We set that stride in a concrete doorway. The two supports are a step apart. The body leans forward while the back foot still holds its ground."
       },
       {
         before:"frame-13", title:"06　锚点", titleEn:"An anchor point",
-        zh:"《雾海上的漫游者》里，脚下是岩石，眼前是雾。最后一件装置把这两个落点拉开。低处的框架贴着地面，向上探出的线条把视线带向远处。人站稳了，前方依然看不清。",
-        en:"In Caspar David Friedrich’s Wanderer Above the Sea of Fog, the ground is solid and the view uncertain. The last figure separates these two points of attention. A low frame rests on the floor while a line reaches up and draws the eye into the distance."
+        zh:"《雾海上的漫游者》里，远方看不清，脚下那块岩石却很清楚。我们把它做成贴近地面的框，让另一根线从低处向上探出去。第一件里，人迈出了脚，却还在找方向。到了这里，雾没有散，人已经有了可以立足的地方。",
+        en:"In Caspar David Friedrich’s Wanderer Above the Sea of Fog, the rock underfoot is in sharp focus. We traced it with a low frame and let a line reach up from it. The first figure took a step without knowing where to go. Here the fog has yet to lift, but the figure has found a place to stand."
       }
     ],
+    closing:{
+      title:"肉体离场之后", titleEn:"After the body leaves",
+      zh:"再回到楼梯旁，刚才数的人里面，有没有你自己？从迈步到站稳，六件作品讲的是人在变化中怎样一步步成为自己。六副架子各自停在一个动作里。能换个位置、重新选择方向的，是站在它们面前的你。",
+      en:"Back at the stairs, did you count yourself? From the first step to finding a foothold, the series asks how we choose who to become as the world around us changes. Each of the six frames holds a single pose. You are the one who can shift position and choose a new direction."
+    },
+    exhibition:[
+      ["展览","Exhibition","时间的闪词","Epiphany-mots of time"],
+      ["地点","Venue","杭州 BAC 艺术社区 BRITA 131 Gallery","BRITA 131 Gallery, BAC Art Community, Hangzhou"],
+      ["展期","Dates","2026 年 11 月 13 日至 12 月 18 日","13 November – 18 December 2026"]
+    ],
     pairs:[
-      ["frame-02","frame-03"],["frame-05","frame-06"],["frame-07","frame-08"],
+      ["frame-05","frame-06"],["frame-07","frame-08"],
       ["frame-09","frame-10"],["frame-11","frame-12"],["frame-13","frame-14"]
     ],
     imgs:[
-      ["frame-01","楼梯旁的前三件装置","The first three figures beside the stairs"],
-      ["frame-02","沿楼梯向上看","Looking up the stairs"],
-      ["frame-03","从通道看向展区","View from the passage"],
+      ["frame-02","楼梯下 · 叠在一起的线条","Overlapping lines seen from the foot of the stairs"],
+      ["frame-01","楼梯侧面 · 三处不同的高度","Side view of the figures on three levels"],
+      ["frame-03","从上方通道回看楼梯","Looking back from the upper passage"],
       ["frame-04","失序间 · 迈步与指向","In disarray · Walking and pointing"],
-      ["frame-05","针与线 · 正面","Needle and thread · Front view"],
-      ["frame-06","针与线 · 侧面与投影","Needle and thread · Side view and shadow"],
-      ["frame-07","无限之内 · 交叉的线条","Within infinity · Crossing lines"],
-      ["frame-08","无限之内 · 架子与影子","Within infinity · Frame and shadow"],
-      ["frame-09","终死者的深渊 · 窗边","Facing mortality · By the window"],
-      ["frame-10","终死者的深渊 · 倾斜的轮廓","Facing mortality · The inclined outline"],
-      ["frame-11","风经过的地方 · 门洞","Where the wind passes · The doorway"],
-      ["frame-12","风经过的地方 · 两个支点","Where the wind passes · Points of support"],
-      ["frame-13","锚点 · 低处的框架","An anchor point · The low frame"],
+      ["frame-05","针与线 · 正面重叠的三角形","Needle and thread · Overlapping triangles"],
+      ["frame-06","针与线 · 侧面的间距","Needle and thread · Gaps seen from the side"],
+      ["frame-07","无限之内 · 高低错开的横杆","Within infinity · Offset horizontal bars"],
+      ["frame-08","无限之内 · 架子与投影","Within infinity · Frame and shadow"],
+      ["frame-09","终死者的深渊 · 栏杆旁的立杆","Facing mortality · Upright beside the railing"],
+      ["frame-10","终死者的深渊 · 前倾的轮廓","Facing mortality · The tilted outline"],
+      ["frame-11","风经过的地方 · 门洞中的一步","Where the wind passes · Concrete doorway"],
+      ["frame-12","风经过的地方 · 前后两个支点","Where the wind passes · Two points of support"],
+      ["frame-13","锚点 · 近地面的框架","An anchor point · The frame at floor level"],
       ["frame-14","锚点 · 向上伸出的线条","An anchor point · A line reaching upward"]
     ]
   }

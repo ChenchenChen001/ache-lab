@@ -267,6 +267,53 @@ html:has(.masthead .in-project) {--paper:#fff}
   .project-images>.board {max-width:960px;justify-self:center;margin-top:clamp(28px,4vw,72px)}
   .project-images>.portrait {max-width:800px;justify-self:center}
 }
+.reader-heading:has(> .project-image) {margin-bottom:var(--seam)}
+.reader-heading > .project-image {grid-column:1/-1;order:2}
+@media (min-width:940px) {
+  .reader-heading > .project-image {margin-top:var(--section-gap)}
+}
+/* On phones, answer the opening question with the photograph before the two texts. */
+@media (max-width:760px) {
+  .reader-heading:has(> .project-image) > div:not(.project-facts) {display:contents}
+  .reader-heading:has(> .project-image) h2 {margin:0}
+  .reader-heading:has(> .project-image) [lang=en] h2 {
+    order:1;margin-top:calc(var(--heading-pair-gap) - var(--group-gap));
+  }
+  .reader-heading:has(> .project-image) > div:not(.project-facts) p {order:3}
+  .reader-heading:has(> .project-image) > div[lang=en] p {order:4}
+}
+/* A single upright photograph can share a spread with its bilingual note. */
+@media (min-width:940px) {
+  .project-spread {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;
+    gap:var(--seam);margin-top:var(--section-gap);
+  }
+  .project-spread + .project-spread {margin-top:0}
+  .project-spread .project-note {
+    grid-template-columns:1fr;gap:var(--paragraph-gap);
+    width:min(82%,36rem);justify-self:center;padding-block:var(--copy-gap);
+  }
+  .project-spread .project-note h2 {margin-bottom:calc(var(--group-gap) - var(--paragraph-gap))}
+  .project-spread.text-right .project-image {order:-1}
+  .project-spread .project-note p[lang=en] {order:1}
+}
+@media (max-width:939px) {
+  .with-exhibition .reader-heading > div[lang=en],
+  .with-exhibition .project-note p[lang=en] {order:1}
+}
+.exhibition-facts {
+  display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5.25fr) minmax(0,4.1fr);
+  gap:var(--group-gap) clamp(24px,2.62vw,63px);margin:0;padding-top:var(--group-gap);
+  border-top:1px solid var(--line);line-height:var(--label-line);font-size:var(--meta-size);
+}
+.exhibition-facts dt {font-weight:700;letter-spacing:.034em}
+.exhibition-facts dt span {margin-left:var(--inline-gap)}
+.exhibition-facts dd {margin:var(--meta-gap) 0 0;color:var(--copy);text-wrap:pretty}
+.exhibition-facts dd span {display:block;margin-top:var(--pair-gap);line-height:inherit}
+@media (max-width:939px) {
+  .exhibition-facts {grid-template-columns:minmax(0,1fr)}
+  .exhibition-facts dd {margin-top:var(--pair-gap)}
+}
 /* Only the ensemble poster needs its original asymmetric print margins removed. */
 .project-image .print-area,.zoom-frame .print-area {
   aspect-ratio:3/4;object-fit:cover;object-position:72.61% 50%;

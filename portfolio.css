@@ -1,21 +1,21 @@
 /* ACHE LAB 107. Each cut includes the site’s Han, Latin, digits and punctuation. */
 @font-face {
   font-family:"ACHE LAB 107";
-  src:url("fonts/ACHELab107-Regular.woff2?v=20.68") format("woff2");
+  src:url("fonts/ACHELab107-Regular.woff2?v=20.70") format("woff2");
   font-weight:400;
   font-style:normal;
   font-display:swap;
 }
 @font-face {
   font-family:"ACHE LAB 107";
-  src:url("fonts/ACHELab107-Bold.woff2?v=20.68") format("woff2");
+  src:url("fonts/ACHELab107-Bold.woff2?v=20.70") format("woff2");
   font-weight:700;
   font-style:normal;
   font-display:swap;
 }
 @font-face {
   font-family:"ACHE LAB 107";
-  src:url("fonts/ACHELab107-ExtraBold.woff2?v=20.68") format("woff2");
+  src:url("fonts/ACHELab107-ExtraBold.woff2?v=20.70") format("woff2");
   font-weight:800;
   font-style:normal;
   font-display:swap;

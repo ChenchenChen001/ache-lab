@@ -349,11 +349,15 @@ function projectNote({title,titleEn,zh,en}){
 // Keep the notes beside their evidence even when a pair unfolds on mobile.
 function pictureRows(p){
  const rows=[];
- // The film's opening artwork doubles as the full-length player's poster.
- for(let i=p.duration?1:0;i<p.imgs.length;i++){
+ // A poster or lead photograph is already shown in the introduction.
+ for(let i=(p.duration||p.leadImage)?1:0;i<p.imgs.length;i++){
   const note=p.notes.find(item=>item.before===p.imgs[i][0]);
-  if(note)rows.push(projectNote(note));
   const first=projectImage(p.imgs[i],i);
+  if(note?.beside){
+   rows.push(`<div class="project-spread text-${note.beside}">${projectNote(note)}${first}</div>`);
+   continue;
+  }
+  if(note)rows.push(projectNote(note));
   const pair=p.pairs?.find(([a,b])=>a===p.imgs[i][0]&&b===p.imgs[i+1]?.[0]);
   if(!pair){rows.push(first);continue}
   const columns=pair.slice(0,2).map(id=>{
@@ -374,17 +378,25 @@ function adjacentProject(p,delta){
   <span class="adjacent-name">${name(other)}</span>
  </a>`;
 }
+function exhibitionFacts(facts){
+ return `<dl class="exhibition-facts">${facts.map(([label,labelEn,zh,en])=>
+  `<div><dt>${bi(label,labelEn)}</dt><dd>${bi(zh,en)}</dd></div>`
+ ).join('')}</dl>`;
+}
 function reader(p){
  const credits=p.team?`<p class="credits">${bi(...p.team)}</p>`:'';
  const tour=p.id==='co-cell'?'<a href="#space" class="tour-jump"><i></i>空间导览 '+lang('Explore the plan')+'</a>':'';
- return `<article class="reader${p.duration?' with-film':''}" tabindex="-1">
+ return `<article class="reader${p.duration?' with-film':''}${p.exhibition?' with-exhibition':''}" tabindex="-1">
   <div class="reader-heading">
    <div class="project-facts"><h1>${name(p)}</h1><p class="project-kind">${bi(p.type,p.typEn)}</p>${credits}${tour}</div>
    <div lang="en"><h2>${p.qEn}</h2><p>${p.bodyEn}</p></div>
    <div><h2>${p.q}</h2><p>${p.body}</p></div>
    ${p.duration?screeningMarkup(p):''}
+   ${p.leadImage?projectImage(p.imgs[0],0):''}
   </div>
   <div class="project-images" role="group" aria-label="项目图集 / Project images">${pictureRows(p)}</div>
+  ${p.closing?projectNote(p.closing):''}
+  ${p.exhibition?exhibitionFacts(p.exhibition):''}
   <div class="reader-foot">
    ${adjacentProject(p,-1)}
    <button class="ctrl" data-collapse>${bi('返回作品','Back to work')}</button>
