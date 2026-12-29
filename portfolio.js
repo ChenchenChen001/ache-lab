@@ -14,7 +14,7 @@ function motion(el,frames,duration=530){
 const workControl=$('.work-control');
 // Only the artwork inside the print margins belongs in the frame.
 const artClass=id=>id==='signposts-poster'?'print-area':'';
-function cover(p,i,list,heading='h2',eager=i<3,section=p.group){
+function cover(p,i,list,heading='h2',eager=i<3){
  const title=name(p)+(p.en?'':`<small>${bi(p.type,p.typEn)}</small>`);
  // Preserve panoramas and film posters in every filtered grid.
  const hasWideCover=columns=>{
@@ -22,8 +22,7 @@ function cover(p,i,list,heading='h2',eager=i<3,section=p.group){
   return list.slice(start,start+columns).some(item=>item.wide);
  };
  const shape=[1,2,3].filter(hasWideCover).map(n=>'wide-'+n).join(' ');
- const tileId=section===p.group?'p-'+p.id:'p-'+section+'-'+p.id;
- return `<a id="${tileId}" class="work-cover ${shape}" href="#project/${p.id}">
+ return `<a id="p-${p.id}" class="work-cover ${shape}" href="#project/${p.id}">
   <span class="cover-art"><img draggable="false" src="${media[p.cover??p.imgs[0][0]]}" alt="" ${eager&&!location.hash.startsWith('#project/')?'':'loading="lazy"'}></span>
   <${heading} class="cover-title">${title}</${heading}>
  </a>`;
@@ -34,13 +33,13 @@ const primary=Object.fromEntries(categories.map(key=>[key,work.filter(p=>p.group
 const groupedWork=Object.fromEntries(categories.map(key=>[
  key,primary[key].concat(work.filter(p=>p.alsoIn?.includes(key)))
 ]));
-// Count and traverse each work only once in All, even with multiple placements.
+// All lists each project in its primary section. Only filters include secondary matches.
 const allWork=categories.flatMap(key=>primary[key]);
 const workIn=group=>group==='all'?allWork:groupedWork[group];
 function workSections(){
  return categories.map((key,section)=>{
-  const projects=workIn(key);
-  const cards=projects.map((p,i)=>cover(p,i,projects,'h3',section===0&&i<3,key));
+  const projects=primary[key];
+  const cards=projects.map((p,i)=>cover(p,i,projects,'h3',section===0&&i<3));
   return `<section class="work-section" aria-labelledby="category-${key}">
    <h2 id="category-${key}">${bi(...groups[key])}</h2>
    <div class="work-grid">${cards.join('')}</div>
