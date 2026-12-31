@@ -1,4 +1,11 @@
 const media = {
+  "sextet-title": "media/sextet-title.webp",
+  "sextet-collage": "media/sextet-collage.webp",
+  "sextet-poster": "media/sextet-poster.webp",
+  "sextet-palette": "media/sextet-palette.webp",
+  "sextet-invitation": "media/sextet-invitation.webp",
+  "sextet-programme": "media/sextet-programme.webp",
+  "sextet-synopses": "media/sextet-synopses.webp",
   "frame-01": "media/frame-01.webp",
   "frame-02": "media/frame-02.webp",
   "frame-03": "media/frame-03.webp",
@@ -121,6 +128,13 @@ const media = {
 };
 
 const mediaSizes = {
+  "sextet-title": [1600, 900],
+  "sextet-collage": [1060, 600],
+  "sextet-poster": [1600, 2400],
+  "sextet-palette": [1060, 600],
+  "sextet-invitation": [1400, 1988],
+  "sextet-programme": [2220, 1576],
+  "sextet-synopses": [2200, 876],
   "frame-01": [2400, 1600],
   "frame-02": [2400, 1600],
   "frame-03": [1440, 2160],
@@ -473,6 +487,56 @@ const work = [
       ["nixiaodu-origins","猪纹陶钵、骨耜、骨哨与角色细节","The pottery motif, bone spade and whistle behind the character"],
       [138,"遗址公园合影框","Photo frame at the park"],
       ["nixiaodu-posters","泥小渡系列灯箱海报","Nixiaodu lightbox poster series"]
+    ]
+  },
+  {
+    id:"fantasy-sextet", group:"brand", wide:true, leadImage:true,
+    zh:"奇幻六重奏", en:"Fantasy Sextet",
+    type:"音乐剧汇报演出视觉设计 · 2026", typEn:"Visual identity for a musical theatre showcase · 2026",
+    q:"六部音乐剧，怎样共用一张海报？",
+    qEn:"How can six musicals share one poster?",
+    body:"浙江音乐学院歌舞剧 241 班的期末汇报，把六部音乐剧的选段排进了同一晚。我们为演出设计了海报、邀请函和节目单。观众还没读到剧目表，就能从一座菠萝屋、一双红长靴，猜到今晚要演哪些戏。",
+    bodyEn:"For their end-of-term showcase at the Zhejiang Conservatory of Music, Musical Theatre Class 241 brought excerpts from six musicals to the stage in one evening. We designed the poster, invitation and programme. A pineapple house and a pair of red boots give away two of the shows before you even read the bill.",
+    notes:[
+      {
+        before:"sextet-collage", title:"六部剧的线索", titleEn:"Clues to the six shows",
+        zh:"菠萝屋来自《海绵宝宝》，红长靴来自《长靴皇后》。格纹领结系在《希德姐妹帮》的校服上，水仙花开在《大鱼》的浪花里。《律政俏佳人》的粉色手袋旁放着卷宗，再往右看，吉他和玫瑰守着通往《冥界》的台阶。",
+        en:"The pineapple house belongs to SpongeBob SquarePants and the red boots to Kinky Boots. Look for the plaid bow on the school uniform from Heathers and the daffodils among the waves of Big Fish. A pink handbag and a case file stand for Legally Blonde. Further right, a guitar and roses mark the steps down to Hadestown."
+      },
+      {
+        before:"sextet-poster", beside:"right", title:"在纸上换景", titleEn:"Scene changes on paper",
+        zh:"舞台上，一处布景让位给下一处。海报上，我们让它们留在一起。海浪漫过菠萝屋的门口，红靴挡住了镜球的一角。撕开的纸边像一道道幕布，把场景分出远近。最上面那片亮黄的纸，留给深蓝色的剧名。",
+        en:"On stage, one set gives way to the next. On the poster, they stay together. Waves wash over the doorstep of the pineapple house, and red boots partly hide a mirror ball. Torn edges act like stage curtains, separating foreground from background. We saved the bright yellow strip on top for the title in deep blue."
+      },
+      {
+        before:"sextet-palette", title:"两双鞋，两种红", titleEn:"Two pairs of shoes",
+        zh:"右边的长靴和台阶尽头的幕布、吉他旁的玫瑰用了同一种红。左边的高跟鞋和手袋却是亮粉色。在整张海报里，粉色只占约 0.7%，就足以让人认出《律政俏佳人》。",
+        en:"The boots on the right share their red with the curtains at the top of the stairs and the roses beside the guitar. On the left, the heels and handbag are vivid pink. That pink covers only about 0.7% of the poster, yet it gives Legally Blonde a corner of its own."
+      },
+      {
+        before:"sextet-invitation", beside:"left", title:"留给老师的名字", titleEn:"Room for a name",
+        zh:"海报中央最醒目的位置，到了邀请函上，变成一片暖米色的信纸。海浪退到上沿，菠萝屋和长靴落在下沿。「尊敬的」和「老师」之间留了一道横线，等同学们亲手写上名字。",
+        en:"The centre of the poster becomes a sheet of warm ivory paper on the invitation. Waves move to the top edge. The pineapple house and boots settle along the bottom. A blank line in the greeting leaves room for students to write in a teacher’s name by hand."
+      },
+      {
+        before:"sextet-programme", title:"入座，翻开节目单", titleEn:"Once you take your seat",
+        zh:"海报缩到 A5 大小，成了节目单的封面。沿着折线打开，六部剧的简介按演出顺序排成两栏。再回头看封面，左边的菠萝屋和右边的红长靴，分别对应当晚的第一个和最后一个节目。",
+        en:"The poster shrinks to fit the cover of an A5 programme. Open the fold and six synopses appear in two columns, in running order. Look back at the cover. The pineapple house on the left and the red boots on the right mark the first and last shows of the evening."
+      }
+    ],
+    exhibition:[
+      ["演出","Performers","浙江音乐学院歌舞剧 241 班","Musical Theatre Class 241, Zhejiang Conservatory of Music"],
+      ["地点","Venue","浙江音乐学院舞蹈剧场","Dance Theatre, Zhejiang Conservatory of Music"],
+      ["时间","Date and time","2026 年 12 月 30 日 19:15","30 December 2026 at 19:15"]
+    ],
+    imgs:[
+      ["sextet-title","《奇幻六重奏》海报局部 · 剧名","Fantasy Sextet poster · Title detail"],
+      ["sextet-collage","六部剧的物件与撕纸拼贴拆解","Objects from the six musicals and layers of torn paper"],
+      ["sextet-poster","《奇幻六重奏》演出海报","Fantasy Sextet · Full poster"],
+      ["sextet-palette","海报色彩与面积占比","Poster palette and colour proportions"],
+      ["sextet-invitation","写给老师的邀请函","Invitation for the teaching staff"],
+      ["sextet-programme","A5 节目单 · 封底与封面","A5 programme · Back and front covers"],
+      ["sextet-synopses","节目单内页局部 · 六部音乐剧简介","Inside the programme · Six synopses, detail"]
     ]
   },
   {
