@@ -97,7 +97,7 @@ const founders=[
   {zh:'阿辰',en:'Chen',school:['中国美术学院','China Academy of Art'],photo:{src:'media/team-chen.jpg',width:1710,height:960}}
  ]},
  {role:['联合创始人','Co-founders'],members:[
-  {zh:'俞洲',en:'Yu Zhou',school:['中国美术学院','China Academy of Art']},
+  {zh:'俞洲',en:'Yu Zhou',school:['中国美术学院','China Academy of Art'],photo:{src:'media/team-yu-zhou.webp',width:513,height:288}},
   {zh:'彬宁',en:'Binning',school:['浙江理工大学','Zhejiang Sci-Tech University'],photo:{src:'media/team-binning.webp',width:1052,height:830}}
  ]}
 ];
