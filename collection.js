@@ -490,7 +490,7 @@ const work = [
     ]
   },
   {
-    id:"fantasy-sextet", group:"brand", wide:true, leadImage:true,
+    id:"fantasy-sextet", group:"design", wide:true, leadImage:true,
     zh:"奇幻六重奏", en:"Fantasy Sextet",
     type:"音乐剧汇报演出视觉设计 · 2026", typEn:"Visual identity for a musical theatre showcase · 2026",
     q:"六部音乐剧，怎样共用一张海报？",
