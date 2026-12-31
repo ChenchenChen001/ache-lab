@@ -94,11 +94,11 @@ function homePage(){
 }
 const founders=[
  {role:['创始人','Founder'],members:[
-  {zh:'阿辰',en:'Chen',school:['中国美术学院','China Academy of Art'],photo:'media/team-chen.jpg'}
+  {zh:'阿辰',en:'Chen',school:['中国美术学院','China Academy of Art'],photo:{src:'media/team-chen.jpg',width:1710,height:960}}
  ]},
  {role:['联合创始人','Co-founders'],members:[
   {zh:'俞洲',en:'Yu Zhou',school:['中国美术学院','China Academy of Art']},
-  {zh:'彬宁',en:'Binning',school:['浙江理工大学','Zhejiang Sci-Tech University']}
+  {zh:'彬宁',en:'Binning',school:['浙江理工大学','Zhejiang Sci-Tech University'],photo:{src:'media/team-binning.webp',width:1052,height:830}}
  ]}
 ];
 function teamPage(){
@@ -108,7 +108,7 @@ function teamPage(){
    <${heading} class="role" id="role-${i}">${bi(...role)}</${heading}>
    ${members.map(person=>`<div class="person-info">
     ${person.photo
-     ? `<img class="person-photo" src="${person.photo}" alt="${person.zh} / ${person.en}" width="1710" height="960">`
+     ? `<img class="person-photo" src="${person.photo.src}" alt="${person.zh} / ${person.en}" width="${person.photo.width}" height="${person.photo.height}">`
      : '<div class="person-photo" aria-hidden="true"></div>'}
     <p class="person-name">${bi(person.zh,person.en)}</p>
     <p class="education">${bi(...person.school)}</p>
