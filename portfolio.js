@@ -99,7 +99,7 @@ const founders=[
  {role:['联合创始人','Co-founders'],members:[
   {zh:'俞洲',en:'Yu Zhou',school:['中国美术学院','China Academy of Art'],photo:{src:'media/team-yu-zhou-hd.webp',width:1675,height:939}},
   {zh:'彬宁',en:'Binning',school:['浙江理工大学','Zhejiang Sci-Tech University'],photo:{src:'media/team-binning.webp',width:1052,height:830}},
-  {zh:'蛋蛋',en:'Dandan',photo:{src:'media/team-dandan.webp',width:1280,height:1707,position:'50% 14%'}}
+  {zh:'蛋蛋',en:'Dandan',school:['浙江理工大学','Zhejiang Sci-Tech University'],photo:{src:'media/team-dandan.webp',width:1280,height:1707,position:'50% 14%'}}
  ]}
 ];
 function teamPage(){
