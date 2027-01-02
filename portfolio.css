@@ -46,7 +46,7 @@
 }
 @font-face {
   font-family:"ACHE LAB 107";
-  src:url("fonts/ACHELab107-Bold.woff2?v=20.74") format("woff2");
+  src:url("fonts/ACHELab107-Bold.woff2?v=20.78") format("woff2");
   font-weight:700;
   font-style:normal;
   font-display:swap;
@@ -444,6 +444,9 @@ html{overflow-anchor:none}
   .person-photo {grid-row:1/3}
   .person-name {align-self:end}
   .education {align-self:start}
+}
+@media (min-width:581px) and (max-width:860px){
+  .person-name:last-child {grid-row:1/3;align-self:center}
 }
 
 .product {

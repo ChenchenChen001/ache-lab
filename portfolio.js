@@ -98,7 +98,8 @@ const founders=[
  ]},
  {role:['联合创始人','Co-founders'],members:[
   {zh:'俞洲',en:'Yu Zhou',school:['中国美术学院','China Academy of Art'],photo:{src:'media/team-yu-zhou-hd.webp',width:1675,height:939}},
-  {zh:'彬宁',en:'Binning',school:['浙江理工大学','Zhejiang Sci-Tech University'],photo:{src:'media/team-binning.webp',width:1052,height:830}}
+  {zh:'彬宁',en:'Binning',school:['浙江理工大学','Zhejiang Sci-Tech University'],photo:{src:'media/team-binning.webp',width:1052,height:830}},
+  {zh:'蛋蛋',en:'Dandan',photo:{src:'media/team-dandan.webp',width:1280,height:1707,position:'50% 14%'}}
  ]}
 ];
 function teamPage(){
@@ -108,10 +109,10 @@ function teamPage(){
    <${heading} class="role" id="role-${i}">${bi(...role)}</${heading}>
    ${members.map(person=>`<div class="person-info">
     ${person.photo
-     ? `<img class="person-photo" src="${person.photo.src}" alt="${person.zh} / ${person.en}" width="${person.photo.width}" height="${person.photo.height}">`
+     ? `<img class="person-photo" src="${person.photo.src}" alt="${person.zh} / ${person.en}" width="${person.photo.width}" height="${person.photo.height}"${person.photo.position?` style="object-position:${person.photo.position}"`:''}>`
      : '<div class="person-photo" aria-hidden="true"></div>'}
     <p class="person-name">${bi(person.zh,person.en)}</p>
-    <p class="education">${bi(...person.school)}</p>
+    ${person.school?`<p class="education">${bi(...person.school)}</p>`:''}
    </div>`).join('')}
   </section>`;
  }).join('')}</article>`;
