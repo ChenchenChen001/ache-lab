@@ -1,4 +1,4 @@
-// The final 162 frames of the 48 fps master hold the same artwork.
+// Keep the first 198 frames of the 48 fps master, then hold the original still.
 const film = (() => {
   const hero = document.querySelector('.landing');
   const screen = hero.querySelector('.screen');
@@ -84,15 +84,22 @@ const film = (() => {
     tick = requestAnimationFrame(follow);
   }
   let lastTime = 0, progressedAt = 0;
+  // Buffer just the matching orientation while the portfolio scripts load.
+  // Use the same video element for playback so its response can be reused.
+  function prepare() {
+    const file = portrait.matches ? 'media/portrait.mp4?v=20.77' : 'media/half-c.mp4?v=20.77';
+    if (movie.getAttribute('src') === file) return;
+    movie.poster = portrait.matches ? 'media/portrait-start.webp' : 'media/wide-start.webp';
+    movie.muted = true;
+    movie.preload = 'auto';
+    movie.src = file;
+  }
+  if (root.classList.contains('enter')) prepare();
   function start() {
     clear();
     const request = serial;
-    const file = portrait.matches ? 'media/portrait.mp4' : 'media/half-c.mp4';
-    if (movie.getAttribute('src') !== file) {
-      movie.poster = portrait.matches ? 'media/portrait-start.webp' : 'media/wide-start.webp';
-      movie.src = file;
-      movie.muted = true;
-    } else movie.currentTime = 0;
+    prepare();
+    if (movie.currentTime > 0) movie.currentTime = 0;
     screen.classList.add('loading');
     root.classList.add('screening');
     root.classList.remove('enter');
